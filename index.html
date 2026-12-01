@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<!--
+  ⚠️  NO NECESITAS EDITAR ESTE ARCHIVO.
+  Todo el contenido (textos, fotos, enlaces) se cambia en  config.js
+-->
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Cargando…</title>
+  <meta name="description" content="">
+  <meta name="theme-color" content="#F5EFE5">
+  <link rel="icon" href="assets/img/logo.svg" type="image/svg+xml">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..500&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&display=swap">
+
+  <link rel="stylesheet" href="assets/css/estilos.css">
+</head>
+<body>
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+
+  <!-- Menú flotante (se llena automáticamente) -->
+  <header class="nav" id="nav" aria-label="Navegación principal"></header>
+
+  <main id="contenido">
+    <section class="hero" id="inicio" aria-label="Presentación"></section>
+    <section class="seccion" id="ultima" hidden></section>
+    <section class="seccion" id="redes" hidden></section>
+    <section class="seccion" id="explora" hidden></section>
+    <section class="seccion" id="contacto" hidden></section>
+  </main>
+
+  <footer class="pie" id="pie"></footer>
+
+  <noscript>
+    <p class="aviso-error">Activa JavaScript en tu navegador para ver esta página.</p>
+  </noscript>
+
+  <!-- Carga 1) config.js (siempre la versión más reciente, sin caché)
+             2) iconos  3) lógica de la página -->
+  <script>
+    (function () {
+      var v = Date.now();
+      function cargar(src, luego) {
+        var s = document.createElement("script");
+        s.src = src + "?v=" + v;
+        s.onload = luego;
+        s.onerror = luego;
+        document.body.appendChild(s);
+      }
+      cargar("config.js", function () {
+        cargar("assets/js/iconos.js", function () { cargar("assets/js/app.js"); });
+      });
+    })();
+  </script>
+</body>
+</html>

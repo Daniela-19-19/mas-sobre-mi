@@ -1,0 +1,7 @@
+Guarda aquí tus fotos (JPG, PNG o WebP).
+Luego escribe su ruta en config.js, por ejemplo:
+  fotoPortada: "assets/img/mis-fotos/portada.jpg",
+
+Consejos:
+- Nombres sin espacios ni tildes: portada.jpg, ultima-publicacion.jpg
+- Peso ideal: menos de 300 KB por foto (comprime en squoosh.app o tinypng.com)
