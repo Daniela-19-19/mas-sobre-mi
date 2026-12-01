@@ -172,6 +172,14 @@
           (up.descripcion ? '<p class="destacada__desc">' + esc(up.descripcion) + "</p>" : "") +
           metaFecha +
           '<a class="boton boton--ocre" ' + attrsEnlace(up.enlace) + ">" + esc(up.textoBoton || "Ver publicación") + icono("flecha") + "</a>" +
+          (visibles(up.tambienEn).length
+            ? '<div class="destacada__otras"><span>También en</span>' +
+                visibles(up.tambienEn).map(function (o) {
+                  var p = String(o.plataforma || "web").toLowerCase();
+                  return '<a class="destacada__otra" ' + attrsEnlace(o.enlace) + ">" + icono(p) + esc(NOMBRES_RED[p] || p) + "</a>";
+                }).join("") +
+              "</div>"
+            : "") +
         "</div>" +
       "</article>");
   }

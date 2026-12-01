@@ -47,7 +47,7 @@ window.CONFIG = {
     redes: true,               // Tarjetas de redes sociales y plataformas de música
     ultimaPublicacion: true,   // Tarjeta del video más reciente
     explora: true,             // Cuadrícula "Explora el contenido"
-    contacto: true,            // WhatsApp y correo
+    contacto: false,           // WhatsApp y correo
   },
 
   // ORDEN en que aparecen las secciones debajo de la portada.
@@ -61,14 +61,22 @@ window.CONFIG = {
      (La página NO se conecta sola a tus redes: tú decides qué se muestra.)
      ------------------------------------------------------------------- */
   ultimaPublicacion: {
-    imagen: "assets/img/ejemplos/ultima-publicacion.svg",   // ✏️ EJEMPLO: miniatura (horizontal, 1600×1000 aprox.)
-    titulo: "Tiempo de adoración en vivo",                  // ✏️ EJEMPLO: título de tu nuevo video o cover
-    descripcion: "Un tiempo de alabanza y adoración grabado en vivo durante el servicio del domingo.", // ✏️ EJEMPLO
-    fecha: "2026-11-28",              // ✏️ EJEMPLO — formato AÑO-MES-DÍA, por ejemplo "2026-12-05"
+    imagen: "assets/img/ultimo-video.jpg",   // miniatura (horizontal, 1600×1000 aprox.)
+    titulo: "Él vive",                       // título de tu nuevo video o cover
+    descripcion: "Cantando «Él vive» en vivo.",
+    fecha: "2026-11-30",              // formato AÑO-MES-DÍA, por ejemplo "2026-12-05"
     plataforma: "youtube",            // youtube, spotify, applemusic, youtubemusic, deezer, amazonmusic, instagram, tiktok, facebook, web
     esVideo: true,                    // true muestra un botón de "play" sobre la imagen
-    enlace: "https://www.youtube.com/@TU_USUARIO",  // ✏️ EJEMPLO: pega aquí el enlace directo al video
+    enlace: "https://youtu.be/eJDCsOGYoKo",  // enlace directo al video
     textoBoton: "Ver ahora",
+
+    // Botones pequeños "También en": el mismo video en otras redes.
+    // Para quitar uno: visible: false. Para agregar: copia una línea.
+    tambienEn: [
+      { visible: true, plataforma: "instagram", enlace: "https://www.instagram.com/reel/DgY3hFBgkm5/" },
+      { visible: true, plataforma: "tiktok",    enlace: "https://www.tiktok.com/@daniela.music.a/video/7714152603348733202" },
+      { visible: true, plataforma: "facebook",  enlace: "https://www.facebook.com/share/r/1CjeLFv5gz/" },
+    ],
   },
 
   /* -------------------------------------------------------------------
@@ -90,9 +98,9 @@ window.CONFIG = {
       visible: true,
       red: "youtube",
       nombre: "YouTube",
-      usuario: "@TU_USUARIO",                                // ✏️ EJEMPLO
+      usuario: "@bydanielamusic",
       descripcion: "Covers y tiempos de adoración en vivo",   // ✏️ EJEMPLO
-      enlace: "https://www.youtube.com/@TU_USUARIO",         // ✏️ EJEMPLO
+      enlace: "https://www.youtube.com/@bydanielamusic",
       color: "terracota",
       destacada: true,
     },
@@ -109,27 +117,27 @@ window.CONFIG = {
       visible: true,
       red: "instagram",
       nombre: "Instagram",
-      usuario: "@TU_USUARIO",                                // ✏️ EJEMPLO
+      usuario: "@daniela.a_9",
       descripcion: "Ensayos y momentos en la iglesia",       // ✏️ EJEMPLO
-      enlace: "https://www.instagram.com/TU_USUARIO",        // ✏️ EJEMPLO
+      enlace: "https://www.instagram.com/daniela.a_9",
       color: "salmon",
     },
     {
       visible: true,
       red: "tiktok",
       nombre: "TikTok",
-      usuario: "@TU_USUARIO",                                // ✏️ EJEMPLO
+      usuario: "@daniela.music.a",
       descripcion: "Covers cortos y fragmentos en vivo",     // ✏️ EJEMPLO
-      enlace: "https://www.tiktok.com/@TU_USUARIO",          // ✏️ EJEMPLO
+      enlace: "https://www.tiktok.com/@daniela.music.a",
       color: "cafe",
     },
     {
       visible: true,
       red: "facebook",
       nombre: "Facebook",
-      usuario: "TU PÁGINA",                                  // ✏️ EJEMPLO
+      usuario: "Daniela Albarracín",
       descripcion: "Transmisiones de servicios y eventos",   // ✏️ EJEMPLO
-      enlace: "https://www.facebook.com/TU_PAGINA",          // ✏️ EJEMPLO
+      enlace: "https://www.facebook.com/daniela.albarracin.790",
       color: "salvia",
     },
     {
@@ -173,7 +181,7 @@ window.CONFIG = {
       titulo: "Covers",                                     // ✏️ EJEMPLO
       descripcion: "Alabanzas que nos marcaron, en nuestra voz", // ✏️ EJEMPLO
       imagen: "assets/img/ejemplos/covers.svg",             // ✏️ EJEMPLO
-      enlace: "https://www.youtube.com/playlist?list=TU_LISTA", // ✏️ EJEMPLO
+      enlace: "https://www.youtube.com/@bydanielamusic/videos", // ✏️ EJEMPLO
       tamano: "grande",
     },
     {
@@ -181,7 +189,7 @@ window.CONFIG = {
       titulo: "Adoración en vivo",
       descripcion: "Tiempos de adoración desde la iglesia",
       imagen: "assets/img/ejemplos/en-vivo.svg",
-      enlace: "https://www.youtube.com/@TU_USUARIO/streams",
+      enlace: "https://www.youtube.com/@bydanielamusic/streams",
       tamano: "alta",
     },
     {
@@ -189,7 +197,7 @@ window.CONFIG = {
       titulo: "Acústicos",
       descripcion: "Voz y guitarra",
       imagen: "assets/img/ejemplos/acusticos.svg",
-      enlace: "https://www.youtube.com/playlist?list=TU_LISTA",
+      enlace: "https://www.youtube.com/@bydanielamusic/videos",
       tamano: "normal",
     },
     {
@@ -197,7 +205,7 @@ window.CONFIG = {
       titulo: "Eventos",
       descripcion: "Congresos, vigilias y encuentros",
       imagen: "assets/img/ejemplos/eventos.svg",
-      enlace: "https://www.instagram.com/TU_USUARIO",
+      enlace: "https://www.instagram.com/daniela.a_9",
       tamano: "normal",
     },
     {
@@ -205,7 +213,7 @@ window.CONFIG = {
       titulo: "Listas de alabanza",
       descripcion: "Para orar, adorar o acompañar tu día",
       imagen: "assets/img/ejemplos/listas.svg",
-      enlace: "https://www.youtube.com/@TU_USUARIO/playlists",
+      enlace: "https://www.youtube.com/@bydanielamusic/playlists",
       tamano: "ancha",
     },
   ],

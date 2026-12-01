@@ -156,7 +156,7 @@ img.img-fallo {
   background: var(--arena);
   box-shadow: var(--sombra);
 }
-.hero__foto img { width: 100%; height: 100%; object-fit: cover; }
+.hero__foto img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 0%; } /* 0% = muestra la parte de arriba de la foto (la cabeza) */
 .hero__foto::after {
   content: ""; position: absolute; inset: 0; border-radius: inherit;
   box-shadow: inset 0 0 0 1px rgba(255, 252, 247, .25);
@@ -300,6 +300,19 @@ img.img-fallo {
 }
 .destacada__meta svg { width: 16px; height: 16px; }
 .destacada .boton { margin-top: 22px; width: 100%; }
+.destacada__otras {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 14px;
+  font-size: 12.5px; color: var(--arena);
+}
+.destacada__otras > span { width: 100%; letter-spacing: .08em; text-transform: uppercase; font-size: 10.5px; }
+.destacada__otra {
+  display: inline-flex; align-items: center; gap: 7px; padding: 8px 13px;
+  border-radius: 999px; border: 1px solid rgba(245, 239, 229, .25);
+  color: var(--blanco); text-decoration: none; font-size: 13.5px;
+  transition: background .25s, border-color .25s;
+}
+.destacada__otra:hover { background: rgba(245, 239, 229, .1); border-color: rgba(245, 239, 229, .5); }
+.destacada__otra svg { width: 16px; height: 16px; }
 
 /* =====================================================================
    REDES SOCIALES
