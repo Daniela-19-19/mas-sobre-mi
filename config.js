@@ -37,7 +37,7 @@ window.CONFIG = {
     textoAlternativoPortada: "Daniela sonriendo de pie, con blusa rosada y falda de jean, frente a una cortina metálica color oro rosa con globos", // describe la foto (para accesibilidad)
 
     // Texto pequeño que gira alrededor del logo en la portada.
-    textoCircular: "Que cada melodía te acerque a Él · ",        // ✏️ EJEMPLO
+    textoCircular: "Cantando Su amor · ",
   },
 
   /* -------------------------------------------------------------------
