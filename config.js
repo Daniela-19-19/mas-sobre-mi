@@ -53,7 +53,7 @@ window.CONFIG = {
   // ORDEN en que aparecen las secciones debajo de la portada.
   // Cambia el orden de las palabras para reorganizar la página
   // (el menú y los números 01, 02… se ajustan solos).
-  orden: ["redes", "ultimaPublicacion", "explora", "contacto"],
+  orden: ["ultimaPublicacion", "redes", "explora", "contacto"],
 
   /* -------------------------------------------------------------------
      3. ÚLTIMA PUBLICACIÓN DESTACADA
