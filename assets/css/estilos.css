@@ -144,88 +144,105 @@ img.img-fallo {
 .nav__link.activo { background: var(--blanco); color: var(--terracota); }
 
 /* =====================================================================
-   PORTADA
+   PORTADA — texto grande a un lado, foto sobre un círculo de color al otro
    ===================================================================== */
-.hero { padding: 76px var(--pad) 8px; max-width: var(--ancho); margin: 0 auto; }
-.hero__grid { display: grid; gap: 28px; }
+.hero { position: relative; overflow: hidden; padding: 84px var(--pad) 12px; }
+.hero__curva {   /* línea fina decorativa que cruza la portada */
+  position: absolute; left: 0; top: 40px; width: 100%; height: 88%; pointer-events: none; opacity: .9;
+  display: none;   /* solo en pantallas grandes */
+}
+.hero__grid { position: relative; max-width: var(--ancho); margin: 0 auto; display: grid; gap: 22px; }
 
-.hero__media { position: relative; }
-.hero__foto {
-  position: relative; aspect-ratio: 4 / 4.6; overflow: hidden;
-  border-radius: 999px 999px var(--r-lg) var(--r-lg);   /* forma de arco */
-  background: var(--arena);
-  box-shadow: var(--sombra);
+/* Composición de la foto */
+.hero__visual { position: relative; height: clamp(360px, 104vw, 470px); }
+.hero__circulo {
+  position: absolute; left: 50%; bottom: 6%; width: 84%; aspect-ratio: 1; transform: translateX(-50%);
+  border-radius: 50%; background: var(--color-portada, var(--salmon));   /* color de config.js → colorPortada */
+  box-shadow: inset 0 0 0 14px rgba(255, 252, 247, .22);
 }
-.hero__foto img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 0%; } /* 0% = muestra la parte de arriba de la foto (la cabeza) */
-.hero__foto::after {
-  content: ""; position: absolute; inset: 0; border-radius: inherit;
-  box-shadow: inset 0 0 0 1px rgba(255, 252, 247, .25);
-  pointer-events: none;
+.hero__foto { position: absolute; inset: 0; z-index: 1; display: flex; align-items: flex-end; justify-content: center; }
+.hero__foto img { width: 100%; height: 100%; object-fit: contain; object-position: center bottom; }
+/* Variante "arco": para fotos normales (sin recortar) */
+.hero__visual--arco .hero__foto {
+  left: 13%; right: 13%; top: 4%; bottom: 6%; overflow: hidden;
+  border-radius: 999px 999px var(--r-lg) var(--r-lg); box-shadow: var(--sombra-hover);
 }
+.hero__visual--arco .hero__foto img { object-fit: cover; object-position: center 25%; }
 
-/* Sello circular con logo */
-.hero__sello {
-  position: absolute; left: 50%; bottom: -46px; transform: translateX(-50%);
-  width: 112px; height: 112px; border-radius: 50%;
-  background: var(--crema); display: grid; place-items: center;
-  box-shadow: 0 0 0 6px var(--crema);
-}
-.hero__sello svg {
-  position: absolute; inset: 0; width: 100%; height: 100%;
-  animation: girar 28s linear infinite;
-}
-.hero__sello text {
-  font-family: var(--sans); font-size: 9.6px; letter-spacing: .18em; text-transform: uppercase;
-  fill: var(--terracota); font-weight: 600;
-}
-@keyframes girar { to { transform: rotate(360deg); } }
-.hero__logo {
-  position: relative; width: 64px; height: 64px; border-radius: 50%; overflow: hidden;
-  background: var(--terracota); display: grid; place-items: center;
-}
-.hero__logo img { width: 100%; height: 100%; object-fit: cover; }
-.hero__logo--texto, .pie__logo--texto {
-  color: var(--blanco); font-family: var(--serif); font-size: 26px; font-style: italic;
-}
+.hero__hojas { position: absolute; z-index: 2; width: 34%; height: auto; pointer-events: none; }
+.hero__hojas--atras { z-index: 0; left: 2%; top: 4%; width: 26%; transform: rotate(-24deg); opacity: .9; }
+.hero__hojas--frente { right: -2%; bottom: -2%; transform: rotate(18deg); }
 
-/* Chip "Nuevo" sobre la foto */
+/* Etiquetas flotantes (son enlaces reales) */
 .hero__chip {
-  position: absolute; right: 12px; top: 58%;
-  display: flex; align-items: center; gap: 10px;
-  max-width: min(260px, 72%); padding: 6px 14px 6px 6px;
-  background: rgba(73, 56, 46, .82); color: var(--blanco);
+  position: absolute; z-index: 3; display: flex; align-items: center; gap: 10px;
+  max-width: 62%; padding: 6px 14px 6px 6px; border-radius: 999px;
+  background: rgba(255, 252, 247, .9); color: var(--cafe);
   -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
-  border-radius: 18px; box-shadow: 0 12px 30px -12px rgba(0, 0, 0, .45);
-  transition: transform .4s var(--ease), background-color .3s;
+  box-shadow: 0 14px 30px -14px rgba(73, 56, 46, .45);
+  transition: transform .4s var(--ease), box-shadow .4s var(--ease);
   animation: flotar 6s ease-in-out infinite;
 }
-.hero__chip:hover { background: var(--terracota); }
+.hero__chip:hover { box-shadow: 0 18px 36px -14px rgba(73, 56, 46, .55); }
+.hero__chip--nuevo { right: 0; top: 10%; }
+.hero__chip--red { left: 0; bottom: 14%; animation-delay: -3s; }
 @keyframes flotar { 50% { transform: translateY(-6px); } }
-.hero__chip-img { width: 44px; height: 44px; border-radius: 12px; overflow: hidden; flex: none; background: var(--arena); }
+.hero__chip-img { width: 40px; height: 40px; border-radius: 50%; overflow: hidden; flex: none; background: var(--arena); }
 .hero__chip-img img { width: 100%; height: 100%; object-fit: cover; }
-.hero__chip-txt { display: grid; min-width: 0; font-size: 13px; line-height: 1.25; }
-.hero__chip-txt small {
-  display: flex; align-items: center; gap: 6px; font-size: 10.5px;
-  letter-spacing: .14em; text-transform: uppercase; color: var(--salmon); font-weight: 600; margin-bottom: 2px;
+.hero__chip-icono {
+  width: 40px; height: 40px; border-radius: 50%; flex: none; display: grid; place-items: center;
+  background: var(--terracota); color: var(--blanco);
 }
+.hero__chip-icono svg { width: 20px; height: 20px; }
+.hero__chip-txt { display: grid; min-width: 0; font-size: 13.5px; line-height: 1.25; font-weight: 600; }
 .hero__chip-txt span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.hero__chip-txt small {
+  display: flex; align-items: center; gap: 6px; font-size: 11.5px; font-weight: 500; color: var(--tinta-suave);
+}
+.hero__chip--nuevo small { color: var(--terracota); font-weight: 600; }
 
-.hero__texto { text-align: center; padding-top: 44px; }
-.hero__temas {
-  display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 10px;
-  font-size: 11.5px; letter-spacing: .2em; text-transform: uppercase; font-weight: 600; color: var(--ocre);
-}
-.hero__temas span { color: var(--arena); }
+/* Texto */
+.hero__texto { position: relative; z-index: 2; }
 .hero__nombre {
-  font-size: clamp(44px, 13vw, 96px); margin-top: 12px; color: var(--cafe);
-  font-variation-settings: "opsz" 144; font-weight: 350;
+  font-size: clamp(56px, 16vw, 132px); margin-top: .3em; color: var(--cafe);
+  font-weight: 300; letter-spacing: 0; line-height: 1;
 }
+
+/* Logotipo DANIELA — "Aliento": la I que se eleva */
+.marca-palabra { display: inline-flex; align-items: baseline; gap: .16em; }
+.marca-espacio { width: .3em; }
+.i-aliento {
+  position: relative; display: inline-block; width: .05em; height: .92em; border-radius: .03em;
+  background: linear-gradient(to top, currentColor 0%, currentColor 62%, var(--terracota) 100%);
+}
+.i-aliento__luz {
+  position: absolute; left: 50%; top: -.2em; width: .1em; height: .1em; margin-left: -.05em;
+  border-radius: 50%; background: var(--terracota);
+}
+
 .hero__frase {
-  font-family: var(--serif); font-style: italic; font-weight: 300;
-  font-size: clamp(21px, 5.6vw, 30px); color: var(--terracota); margin-top: 10px; line-height: 1.25;
+  font-family: var(--serif); font-style: italic; font-weight: 400;
+  font-size: clamp(25px, 6.6vw, 40px); color: var(--terracota); margin-top: 14px; line-height: 1.15;
 }
-.hero__desc { max-width: 42ch; margin: 16px auto 0; color: var(--tinta-suave); font-size: 15.5px; }
-.hero__redes { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 24px; }
+.hero__temas { margin-top: 12px; font-size: clamp(17px, 4.6vw, 21px); color: var(--tinta-suave); }
+.hero__desc { max-width: 42ch; margin-top: 10px; color: var(--tinta-suave); font-size: 15px; }
+.hero__acciones { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 18px; margin-top: 26px; }
+.hero__boton {
+  display: inline-flex; align-items: center; gap: 16px; min-height: 56px; padding: 6px 6px 6px 24px;
+  border-radius: 999px; background: var(--cafe); color: var(--blanco); font-weight: 600; font-size: 15px;
+  transition: background-color .3s, transform .35s var(--ease);
+}
+.hero__boton:hover { background: var(--terracota); }
+.hero__boton:active { transform: scale(.98); }
+.hero__boton-flecha {
+  width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center;
+  background: var(--blanco); color: var(--cafe); transition: transform .35s var(--ease);
+}
+.hero__boton-flecha svg { width: 18px; height: 18px; }
+.hero__boton:hover .hero__boton-flecha { transform: translateX(3px); }
+.hero__redes { display: flex; flex-wrap: wrap; gap: 10px; }
+
+.pie__logo--texto { color: var(--blanco); font-family: var(--serif); font-style: italic; }
 
 /* =====================================================================
    SECCIONES — base
@@ -511,8 +528,6 @@ img.img-fallo {
   transition-delay: var(--retraso, 0ms);
 }
 .animar .reveal.visible { opacity: 1; transform: none; }
-.animar .hero__media.reveal { transform: translateY(12px) scale(.985); }
-.animar .hero__media.reveal.visible { transform: none; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
@@ -523,8 +538,7 @@ img.img-fallo {
    TABLETS (≥ 640 px)
    ===================================================================== */
 @media (min-width: 640px) {
-  .hero { padding-top: 92px; }
-  .hero__foto { aspect-ratio: 16 / 13; }
+  .hero__visual { height: 520px; max-width: 560px; width: 100%; margin: 0 auto; }
   .redes { gap: 14px; }
   .red__txt em { display: block; }
   /* 6 columnas: tarjetas normales de 3 en 3; la última fila se completa sola */
@@ -547,19 +561,16 @@ img.img-fallo {
    ESCRITORIO (≥ 960 px) — composición editorial a dos columnas
    ===================================================================== */
 @media (min-width: 960px) {
+  .hero { padding-top: 96px; padding-bottom: 24px; }
+  .hero__curva { display: block; }
+  .hero__grid { grid-template-columns: 1fr 1fr; align-items: center; gap: 48px; min-height: min(680px, calc(100vh - 120px)); }
+  .hero__visual { order: 2; height: min(640px, calc(100vh - 140px)); min-height: 520px; }
+  .hero__nombre { margin-top: 0; font-size: clamp(76px, 8.4vw, 128px); }
+  .hero__desc { font-size: 16.5px; }
+  .hero__chip--nuevo { right: -4%; }
+  .hero__chip--red { left: -2%; }
   .nav__link { padding: 0 16px; font-size: 14px; }
 
-  .hero { padding-top: 104px; }
-  .hero__grid { grid-template-columns: 1.02fr .98fr; align-items: center; gap: 64px; }
-  .hero__media { order: 2; }
-  .hero__foto { aspect-ratio: 4 / 4.9; }
-  .hero__sello { left: -46px; bottom: 64px; transform: none; width: 128px; height: 128px; }
-  .hero__logo { width: 72px; height: 72px; }
-  .hero__chip { right: -22px; top: 22%; }
-  .hero__texto { text-align: left; padding-top: 0; }
-  .hero__temas, .hero__redes { justify-content: flex-start; }
-  .hero__desc { margin-left: 0; font-size: 17px; }
-  .hero__frase { margin-top: 18px; }
 
   .seccion { padding-top: 96px; }
   .seccion__cab { margin-bottom: 32px; }

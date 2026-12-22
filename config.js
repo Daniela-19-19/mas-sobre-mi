@@ -32,12 +32,32 @@ window.CONFIG = {
     // Si lo dejas vacío ("") se mostrarán tus iniciales automáticamente.
     logo: "assets/img/logo.svg",                     // ✏️ EJEMPLO
 
-    // FOTO PRINCIPAL DE PORTADA (vertical, mínimo 1000 px de ancho).
-    fotoPortada: "assets/img/portada-web.jpg",
-    textoAlternativoPortada: "Daniela sonriendo de pie, con blusa rosada y falda de jean, frente a una cortina metálica color oro rosa con globos", // describe la foto (para accesibilidad)
+    // COLOR DEL CÍRCULO GRANDE detrás de tu foto.
+    // Opciones: terracota, ocre, salmon, arena, oliva, salvia, cafe
+    colorPortada: "salmon",
 
-    // Texto pequeño que gira alrededor del logo en la portada.
-    textoCircular: "Cantando Su amor · ",
+    // FOTO PRINCIPAL DE LA PORTADA (vertical, mínimo 1000×1300 px).
+    // Se ve mejor RECORTADA (PNG con fondo transparente): tú sobre el
+    // círculo de color, como en una revista. Puedes quitar el fondo gratis
+    // en remove.bg o con "Quitar fondo" de Canva.
+    fotoPrincipal: "assets/img/portada-principal.jpg",
+    textoAlternativoPortada: "Daniela sonriendo con los ojos cerrados, con chaqueta de jean, sentada frente a una pared con dibujos de estantes, libros y un reloj", // describe la foto (para accesibilidad)
+
+    // FORMA DE LA FOTO:
+    //   "recorte" → para PNG sin fondo (tu figura sobre el círculo)
+    //   "arco"    → para una foto normal (se muestra dentro de un arco)
+    formaFoto: "arco",
+
+    // BOTÓN PRINCIPAL de la portada. "#ultima" lleva a tu publicación más reciente;
+    // también puedes pegar un enlace (por ejemplo, tu canal de YouTube).
+    // Escribe texto: "" para no mostrar el botón.
+    botonPrincipal: {
+      texto: "Ver mi último video",
+      enlace: "#ultima",
+    },
+
+    // TU FOTO DE PERFIL (cuadrada). Se usa si no pones foto principal.
+    fotoPerfil: "assets/img/portada-principal.jpg",
   },
 
   /* -------------------------------------------------------------------

@@ -91,34 +91,67 @@
     }).join("");
   }
 
+  /* Logotipo "aliento": el nombre en mayúsculas, con la I como una línea que se eleva */
+  function nombreHTML() {
+    return '<span class="marca-palabra" aria-hidden="true">' +
+      String(marca.nombre || "").split("").map(function (c) {
+        if (c === " ") return '<span class="marca-espacio"></span>';
+        if (c === "i" || c === "I") return '<span class="i-aliento"><span class="i-aliento__luz"></span></span>';
+        return "<span>" + esc(c.toUpperCase()) + "</span>";
+      }).join("") +
+    "</span>";
+  }
+
   (function portada() {
     var up = C.ultimaPublicacion || {};
     var hayUltima = sec.ultimaPublicacion !== false && up.titulo;
-    var texto = String(marca.textoCircular || ((marca.nombre || "") + " · ")).trim() + " ";
     var temas = String(marca.eslogan || "").split("·").map(function (t) { return t.trim(); }).filter(Boolean);
+    var boton = marca.botonPrincipal || {};
+    var forma = marca.formaFoto === "arco" ? "arco" : "recorte";
+    var destacada = redes.filter(function (r) { return r.destacada; })[0] || redes[0];
+
+    // Hojas decorativas (no son enlaces)
+    var hoja = function (clase) {
+      return '<svg class="hero__hojas ' + clase + '" viewBox="0 0 200 260" aria-hidden="true">' +
+        '<path d="M100 255 C 96 180, 104 110, 120 20" fill="none" stroke="#596F50" stroke-width="3" stroke-linecap="round"/>' +
+        '<path d="M101 200 C 60 190, 30 160, 22 120 C 60 128, 92 160, 101 200Z" fill="#596F50"/>' +
+        '<path d="M104 150 C 140 140, 170 110, 178 70 C 140 80, 110 112, 104 150Z" fill="#879B83"/>' +
+        '<path d="M108 100 C 80 90, 62 66, 58 36 C 86 46, 104 72, 108 100Z" fill="#879B83"/>' +
+        '<path d="M115 55 C 132 46, 146 30, 150 8 C 130 16, 118 34, 115 55Z" fill="#596F50"/>' +
+        "</svg>";
+    };
 
     var html =
+      '<svg class="hero__curva" viewBox="0 0 1200 600" preserveAspectRatio="none" aria-hidden="true">' +
+        '<path d="M-20 560 C 300 610, 600 570, 700 400 S 820 40, 1240 50" fill="none" stroke="#C5AE8C" stroke-width="1.2"/></svg>' +
       '<div class="hero__grid">' +
-        '<div class="hero__media reveal">' +
-          '<div class="hero__foto">' + img(marca.fotoPortada, marca.textoAlternativoPortada || marca.nombre, 'loading="eager" fetchpriority="high"') + "</div>" +
-          '<div class="hero__sello" aria-hidden="true">' +
-            '<svg viewBox="0 0 120 120"><defs><path id="circulo" d="M60,60 m-46,0 a46,46 0 1,1 92,0 a46,46 0 1,1 -92,0"/></defs>' +
-            '<text><textPath href="#circulo" textLength="285">' + esc(texto.repeat(Math.max(1, Math.ceil(40 / texto.length)))) + "</textPath></text></svg>" +
-            logoHTML("hero__logo") +
-          "</div>" +
+        '<div class="hero__visual hero__visual--' + forma + ' reveal">' +
+          '<span class="hero__circulo" aria-hidden="true"' + (COLORES.indexOf(marca.colorPortada) > -1 ? ' style="--color-portada: var(--' + marca.colorPortada + ')"' : "") + "></span>" +
+          hoja("hero__hojas--atras") +
+          '<div class="hero__foto">' + img(marca.fotoPrincipal || marca.fotoPerfil, marca.textoAlternativoPortada || ("Foto de " + (marca.nombre || "")), 'loading="eager" fetchpriority="high"') + "</div>" +
+          hoja("hero__hojas--frente") +
           (hayUltima
-            ? '<a class="hero__chip" href="#ultima">' +
+            ? '<a class="hero__chip hero__chip--nuevo" href="#ultima">' +
                 '<span class="hero__chip-img">' + img(up.imagen, "") + "</span>" +
                 '<span class="hero__chip-txt"><small><i class="punto"></i>Nuevo</small><span>' + esc(up.titulo) + "</span></span>" +
               "</a>"
             : "") +
+          (destacada
+            ? '<a class="hero__chip hero__chip--red" ' + attrsEnlace(destacada.enlace) + ">" +
+                '<span class="hero__chip-icono">' + icono(destacada.red) + "</span>" +
+                '<span class="hero__chip-txt"><span>' + esc(destacada.nombre || NOMBRES_RED[destacada.red] || "Sígueme") + "</span><small>" + esc(destacada.usuario || "Sígueme") + "</small></span>" +
+              "</a>"
+            : "") +
         "</div>" +
         '<div class="hero__texto">' +
-          (temas.length ? '<p class="hero__temas reveal">' + temas.map(esc).join('<span aria-hidden="true">·</span>') + "</p>" : "") +
-          '<h1 class="hero__nombre reveal">' + esc(marca.nombre) + "</h1>" +
+          '<h1 class="hero__nombre reveal" aria-label="' + esc(marca.nombre) + '">' + nombreHTML() + "</h1>" +
           (marca.frase ? '<p class="hero__frase reveal">' + esc(marca.frase) + "</p>" : "") +
+          (temas.length ? '<p class="hero__temas reveal">' + temas.map(function (t) { return esc(t) + "."; }).join(" ") + "</p>" : "") +
           (marca.descripcion ? '<p class="hero__desc reveal">' + esc(marca.descripcion) + "</p>" : "") +
-          (redes.length ? '<nav class="hero__redes reveal" aria-label="Redes sociales">' + iconosRedes("btn-icono") + "</nav>" : "") +
+          '<div class="hero__acciones reveal">' +
+            (boton.texto ? '<a class="hero__boton" ' + attrsEnlace(boton.enlace || "#ultima") + ">" + esc(boton.texto) + '<span class="hero__boton-flecha">' + icono("derecha") + "</span></a>" : "") +
+            (redes.length ? '<nav class="hero__redes" aria-label="Redes sociales">' + iconosRedes("btn-icono") + "</nav>" : "") +
+          "</div>" +
         "</div>" +
       "</div>";
     document.getElementById("inicio").innerHTML = html;
