@@ -152,6 +152,7 @@ img.img-fallo {
   display: none;   /* solo en pantallas grandes */
 }
 .hero__grid { position: relative; max-width: var(--ancho); margin: 0 auto; display: grid; gap: 22px; }
+.hero__grid--sin-foto { padding-top: 24px; }   /* portada sin foto: empieza con el nombre */
 
 /* Composición de la foto */
 .hero__visual { position: relative; height: clamp(360px, 104vw, 470px); }
@@ -564,6 +565,7 @@ img.img-fallo {
   .hero { padding-top: 96px; padding-bottom: 24px; }
   .hero__curva { display: block; }
   .hero__grid { grid-template-columns: 1fr 1fr; align-items: center; gap: 48px; min-height: min(680px, calc(100vh - 120px)); }
+  .hero__grid--sin-foto { grid-template-columns: 1fr; min-height: 0; padding-top: 48px; }
   .hero__visual { order: 2; height: min(640px, calc(100vh - 140px)); min-height: 520px; }
   .hero__nombre { margin-top: 0; font-size: clamp(76px, 8.4vw, 128px); }
   .hero__desc { font-size: 16.5px; }

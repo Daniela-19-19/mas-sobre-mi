@@ -121,11 +121,13 @@
         "</svg>";
     };
 
+    var conFoto = marca.mostrarFoto !== false;   // false = la portada empieza directo con el nombre
+
     var html =
       '<svg class="hero__curva" viewBox="0 0 1200 600" preserveAspectRatio="none" aria-hidden="true">' +
         '<path d="M-20 560 C 300 610, 600 570, 700 400 S 820 40, 1240 50" fill="none" stroke="#C5AE8C" stroke-width="1.2"/></svg>' +
-      '<div class="hero__grid">' +
-        '<div class="hero__visual hero__visual--' + forma + ' reveal">' +
+      '<div class="hero__grid' + (conFoto ? "" : " hero__grid--sin-foto") + '">' +
+        (conFoto ? '<div class="hero__visual hero__visual--' + forma + ' reveal">' +
           '<span class="hero__circulo" aria-hidden="true"' + (COLORES.indexOf(marca.colorPortada) > -1 ? ' style="--color-portada: var(--' + marca.colorPortada + ')"' : "") + "></span>" +
           hoja("hero__hojas--atras") +
           '<div class="hero__foto">' + img(marca.fotoPrincipal || marca.fotoPerfil, marca.textoAlternativoPortada || ("Foto de " + (marca.nombre || "")), 'loading="eager" fetchpriority="high"') + "</div>" +
@@ -142,7 +144,7 @@
                 '<span class="hero__chip-txt"><span>' + esc(destacada.nombre || NOMBRES_RED[destacada.red] || "Sígueme") + "</span><small>" + esc(destacada.usuario || "Sígueme") + "</small></span>" +
               "</a>"
             : "") +
-        "</div>" +
+        "</div>" : "") +
         '<div class="hero__texto">' +
           '<h1 class="hero__nombre reveal" aria-label="' + esc(marca.nombre) + '">' + nombreHTML() + "</h1>" +
           (marca.frase ? '<p class="hero__frase reveal">' + esc(marca.frase) + "</p>" : "") +

@@ -36,6 +36,10 @@ window.CONFIG = {
     // Opciones: terracota, ocre, salmon, arena, oliva, salvia, cafe
     colorPortada: "salmon",
 
+    // MOSTRAR LA FOTO EN LA PORTADA: true = foto con círculo y etiquetas;
+    // false = la página empieza directo con tu nombre y los textos.
+    mostrarFoto: false,
+
     // FOTO PRINCIPAL DE LA PORTADA (vertical, mínimo 1000×1300 px).
     // Se ve mejor RECORTADA (PNG con fondo transparente): tú sobre el
     // círculo de color, como en una revista. Puedes quitar el fondo gratis
