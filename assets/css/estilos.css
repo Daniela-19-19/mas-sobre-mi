@@ -202,7 +202,7 @@ img.img-fallo {
 .hero__chip--nuevo small { color: var(--terracota); font-weight: 600; }
 
 /* Texto */
-.hero__texto { position: relative; z-index: 2; }
+.hero__texto { position: relative; z-index: 2; text-align: center; }   /* textos centrados */
 .hero__nombre {
   font-size: clamp(56px, 16vw, 132px); margin-top: .3em; color: var(--cafe);
   font-weight: 300; letter-spacing: 0; line-height: 1;
@@ -225,8 +225,8 @@ img.img-fallo {
   font-size: clamp(25px, 6.6vw, 40px); color: var(--terracota); margin-top: 14px; line-height: 1.15;
 }
 .hero__temas { margin-top: 12px; font-size: clamp(17px, 4.6vw, 21px); color: var(--tinta-suave); }
-.hero__desc { max-width: 42ch; margin-top: 10px; color: var(--tinta-suave); font-size: 15px; }
-.hero__acciones { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 18px; margin-top: 26px; }
+.hero__desc { max-width: 42ch; margin: 10px auto 0; color: var(--tinta-suave); font-size: 15px; }
+.hero__acciones { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 14px 18px; margin-top: 26px; }
 .hero__boton {
   display: inline-flex; align-items: center; gap: 16px; min-height: 56px; padding: 6px 6px 6px 24px;
   border-radius: 999px; background: var(--cafe); color: var(--blanco); font-weight: 600; font-size: 15px;
@@ -240,7 +240,7 @@ img.img-fallo {
 }
 .hero__boton-flecha svg { width: 18px; height: 18px; }
 .hero__boton:hover .hero__boton-flecha { transform: translateX(3px); }
-.hero__redes { display: flex; flex-wrap: wrap; gap: 10px; }
+.hero__redes { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
 
 .pie__logo--texto { color: var(--blanco); font-family: var(--serif); font-style: italic; }
 
