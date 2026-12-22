@@ -61,23 +61,81 @@ window.CONFIG = {
      (La página NO se conecta sola a tus redes: tú decides qué se muestra.)
      ------------------------------------------------------------------- */
   ultimaPublicacion: {
-    imagen: "assets/img/ultimo-video.jpg",   // miniatura (horizontal, 1600×1000 aprox.)
-    titulo: "Él vive",                       // título de tu nuevo video o cover
-    descripcion: "Cantando «Él vive» en vivo.",
-    fecha: "2026-11-30",              // formato AÑO-MES-DÍA, por ejemplo "2026-12-05"
-    plataforma: "youtube",            // youtube, spotify, applemusic, youtubemusic, deezer, amazonmusic, instagram, tiktok, facebook, web
-    esVideo: true,                    // true muestra un botón de "play" sobre la imagen
-    enlace: "https://youtu.be/eJDCsOGYoKo",  // enlace directo al video
+    imagen: "assets/img/publicaciones/2026-12-19.jpg",   // miniatura
+    posicionImagen: "50% 30%",        // qué parte de la foto se ve: "50% 0%" = arriba, "50% 50%" = centro
+    titulo: "Una generación que elige amarle",
+    descripcion: "En medio de tantas voces, qué bonito es ser parte de una generación que todavía elige amarle, servirle y exaltar su nombre ❤️‍🔥",
+    fecha: "2026-12-19",              // formato AÑO-MES-DÍA, por ejemplo "2026-12-05"
+    plataforma: "instagram",          // youtube, spotify, applemusic, youtubemusic, deezer, amazonmusic, instagram, tiktok, facebook, web
+    esVideo: false,                   // true muestra un botón de "play" (la foto de Instagram ya trae uno)
+    enlace: "https://www.instagram.com/reel/DhKCukZA02Y/",  // enlace directo a la publicación
     textoBoton: "Ver ahora",
 
-    // Botones pequeños "También en": el mismo video en otras redes.
+    // Botones pequeños "También en": la misma publicación en otras redes.
     // Para quitar uno: visible: false. Para agregar: copia una línea.
     tambienEn: [
-      { visible: true, plataforma: "instagram", enlace: "https://www.instagram.com/reel/DgY3hFBgkm5/" },
-      { visible: true, plataforma: "tiktok",    enlace: "https://www.tiktok.com/@daniela.music.a/video/7714152603348733202" },
-      { visible: true, plataforma: "facebook",  enlace: "https://www.facebook.com/share/r/1CjeLFv5gz/" },
+      { visible: true, plataforma: "tiktok",    enlace: "https://www.tiktok.com/@daniela.music.a/video/7721239194588204295" },
+      { visible: true, plataforma: "facebook",  enlace: "https://www.facebook.com/share/r/1HzaVuQpxs/" },
     ],
   },
+
+  /* -------------------------------------------------------------------
+     3b. PUBLICACIONES ANTERIORES (fila debajo de la última publicación)
+     Cuando publiques algo nuevo: pasa la "ultimaPublicacion" a esta
+     lista (arriba del todo) y pon la nueva en "ultimaPublicacion".
+     Imágenes: vertical o cuadrada, en assets/img/publicaciones/
+     ------------------------------------------------------------------- */
+  recientes: [
+    {
+      visible: true,
+      titulo: "Ninguno se compara con estar en su presencia",
+      fecha: "2026-12-16",
+      imagen: "assets/img/publicaciones/2026-12-16.jpg",
+      plataforma: "instagram",
+      enlace: "https://www.instagram.com/reel/DhBPkuRPsy-/",
+      tambienEn: [
+        { visible: true, plataforma: "tiktok",   enlace: "https://www.tiktok.com/@daniela.music.a/video/7719971144622673153" },
+        { visible: true, plataforma: "facebook", enlace: "https://www.facebook.com/share/r/1FipF1u76P/" },
+      ],
+    },
+    {
+      visible: true,
+      titulo: "Un poquito de Barranquilla… 🛩️",
+      fecha: "2026-12-14",
+      imagen: "assets/img/publicaciones/2026-12-14.jpg",
+      plataforma: "instagram",
+      enlace: "https://www.instagram.com/p/Dg78kM1FkXI/",
+      tambienEn: [
+        { visible: true, plataforma: "tiktok",   enlace: "https://www.tiktok.com/@daniela.music.a/photo/7719207491816410386" },
+        { visible: true, plataforma: "facebook", enlace: "https://www.facebook.com/share/p/1AVmKVkfHz/" },
+      ],
+    },
+    {
+      visible: true,
+      titulo: "Donde mi corazón encuentra su descanso",
+      fecha: "2026-12-10",
+      imagen: "assets/img/publicaciones/2026-12-10.jpg",
+      plataforma: "instagram",
+      enlace: "https://www.instagram.com/reel/DgyYNwoPpFa/",
+      tambienEn: [
+        { visible: true, plataforma: "tiktok",   enlace: "https://www.tiktok.com/@daniela.music.a/video/7717830068159909138" },
+        { visible: true, plataforma: "facebook", enlace: "https://www.facebook.com/share/r/1KZ2RzXo6t/" },
+      ],
+    },
+    {
+      visible: true,
+      titulo: "Él vive",
+      fecha: "2026-11-30",
+      imagen: "assets/img/ultimo-video.jpg",
+      plataforma: "youtube",
+      enlace: "https://youtu.be/eJDCsOGYoKo",
+      tambienEn: [
+        { visible: true, plataforma: "instagram", enlace: "https://www.instagram.com/reel/DgY3hFBgkm5/" },
+        { visible: true, plataforma: "tiktok",    enlace: "https://www.tiktok.com/@daniela.music.a/video/7714152603348733202" },
+        { visible: true, plataforma: "facebook",  enlace: "https://www.facebook.com/share/r/1CjeLFv5gz/" },
+      ],
+    },
+  ],
 
   /* -------------------------------------------------------------------
      4. REDES SOCIALES Y PLATAFORMAS DE MÚSICA

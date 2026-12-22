@@ -140,6 +140,35 @@
     el.setAttribute("aria-labelledby", "t-" + id);
   }
 
+  /* Fila de "Publicaciones anteriores" (debajo de la última publicación) */
+  function recientesHTML() {
+    var lista = visibles(C.recientes);
+    if (!lista.length) return "";
+    return '<div class="recientes reveal">' +
+      '<h3 class="recientes__titulo">' + esc((C.titulos && C.titulos.recientes) || "Publicaciones anteriores") + "</h3>" +
+      '<div class="recientes__fila">' +
+      lista.map(function (p) {
+        var plat = String(p.plataforma || "web").toLowerCase();
+        var f = leerFecha(p.fecha);
+        var corta = f ? f.toLocaleDateString("es", { day: "numeric", month: "short" }).replace(".", "") : "";
+        var otras = visibles(p.tambienEn);
+        return '<article class="reciente">' +
+          '<a class="reciente__media" ' + attrsEnlace(p.enlace) + ' aria-label="' + esc("Ver en " + (NOMBRES_RED[plat] || plat) + ": " + p.titulo) + '">' +
+            img(p.imagen, "") +
+            (corta ? '<time class="reciente__fecha" datetime="' + esc(p.fecha) + '">' + esc(corta) + "</time>" : "") +
+          "</a>" +
+          '<p class="reciente__txt">' + esc(p.titulo) + "</p>" +
+          '<div class="reciente__redes">' +
+            [{ plataforma: plat, enlace: p.enlace }].concat(otras).map(function (o) {
+              var q = String(o.plataforma || "web").toLowerCase();
+              return '<a ' + attrsEnlace(o.enlace) + ' aria-label="' + esc((NOMBRES_RED[q] || q) + ": " + p.titulo) + '">' + icono(q) + "</a>";
+            }).join("") +
+          "</div>" +
+        "</article>";
+      }).join("") +
+      "</div></div>";
+  }
+
   var up = C.ultimaPublicacion || {};
   if (sec.ultimaPublicacion !== false && up.titulo) {
     var fecha = leerFecha(up.fecha);
@@ -162,7 +191,7 @@
       cabecera((C.titulos && C.titulos.ultimaPublicacion) || "Lo más reciente", "ultima") +
       '<article class="destacada reveal">' +
         '<a class="destacada__media" ' + attrsEnlace(up.enlace) + ' aria-label="' + esc((up.textoBoton || "Ver publicación") + ": " + up.titulo) + '">' +
-          img(up.imagen, up.titulo) +
+          img(up.imagen, up.titulo, up.posicionImagen ? 'style="object-position:' + esc(up.posicionImagen) + '"' : "") +
           '<span class="destacada__plataforma">' + icono(plat) + esc(NOMBRES_RED[plat] || plat) + "</span>" +
           (up.esVideo ? '<span class="destacada__play">' + I.play + "</span>" : "") +
         "</a>" +
@@ -181,7 +210,8 @@
               "</div>"
             : "") +
         "</div>" +
-      "</article>");
+      "</article>" +
+      recientesHTML());
   }
 
   /* =================================================================
